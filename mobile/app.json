@@ -1,0 +1,27 @@
+{
+  "expo": {
+    "name": "Clipify AI",
+    "slug": "clipify-ai",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#0F172A"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "android": {
+      "package": "com.clipify.ai",
+      "adaptiveIcon": {
+        "backgroundColor": "#0F172A"
+      }
+    },
+    "plugins": [
+      "expo-image-picker",
+      "expo-media-library",
+      "expo-font"
+    ]
+  }
+}

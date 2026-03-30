@@ -1,0 +1,65 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String      @id @default(cuid())
+  email        String      @unique
+  name         String
+  passwordHash String
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+  images       Image[]
+  generations  Generation[]
+}
+
+model Image {
+  id         String       @id @default(cuid())
+  userId     String
+  sourceUrl  String
+  sourceHash String
+  createdAt  DateTime     @default(now())
+  user       User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  generations Generation[]
+
+  @@index([userId])
+  @@index([sourceHash])
+}
+
+model Generation {
+  id          String           @id @default(cuid())
+  userId      String
+  imageId     String
+  style       GenerationStyle
+  status      GenerationStatus @default(PENDING)
+  outputUrl   String?
+  errorReason String?
+  prompt      String
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  user        User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  image       Image            @relation(fields: [imageId], references: [id], onDelete: Cascade)
+
+  @@unique([imageId, style])
+  @@index([userId, createdAt])
+}
+
+enum GenerationStyle {
+  CARTOON
+  ANIME
+  PIXEL_ART
+  FLAT_ILLUSTRATION
+  SKETCH
+}
+
+enum GenerationStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
